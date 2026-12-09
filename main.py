@@ -1,6 +1,20 @@
-﻿# -*- coding: utf-8 -*-
-import sys
-sys.path.append('lib/postgresql')
+﻿from db import get_connection, init_db
 
-# Импорт модулей из нашей библиотеки
-print('Инициализация подключения к PostgreSQL через сабмодуль...')
+__version__ = "0.1.0"
+
+def add_contact(name, phone):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("INSERT INTO contacts (name, phone) VALUES (%s, %s)", (name, phone))
+    conn.commit()
+    cur.close()
+    conn.close()
+
+def get_contacts():
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT name, phone FROM contacts")
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
