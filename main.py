@@ -18,3 +18,11 @@ def get_contacts():
     cur.close()
     conn.close()
     return rows
+
+def delete_contact(name):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("DELETE FROM contacts WHERE name = %s", (name,))
+    conn.commit()
+    cur.close()
+    conn.close()
