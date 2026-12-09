@@ -1,6 +1,6 @@
 ﻿from db import get_connection, init_db
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 def add_contact(name, phone):
     conn = get_connection()
