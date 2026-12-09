@@ -1,9 +1,6 @@
-import test_m
+﻿# -*- coding: utf-8 -*-
+import sys
+sys.path.append('lib/postgresql')
 
-
-def main():
-    print('Hello Git!')
-    test_m.test_def()
-
-if __name__ == '__main__':
-    main()
+# Импорт модулей из нашей библиотеки
+print('Инициализация подключения к PostgreSQL через сабмодуль...')
