@@ -26,3 +26,7 @@ def delete_contact(name):
     conn.commit()
     cur.close()
     conn.close()
+
+def hello():
+    """Функция для проверки автодокументации."""
+    return "Hello from Phonebook!"
