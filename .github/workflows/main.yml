@@ -46,7 +46,7 @@ jobs:
 
     - name: Generate Documentation
       run: |
-        pdoc --html --output-dir docs main.py
+        pdoc --html --output-dir --force docs main.py
 
     - name: Commit documentation
       run: |
