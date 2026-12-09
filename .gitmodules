@@ -1,0 +1,3 @@
+[submodule "lib/postgresql"]
+	path = lib/postgresql
+	url = https://github.com/igrok-x-xp/psycopg2-fork.git
