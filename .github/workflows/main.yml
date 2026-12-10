@@ -1,5 +1,4 @@
-﻿Set-Content -Path ".github/workflows/main.yml" -Encoding utf8 -Value @"
-name: Python CI/CD
+﻿name: Python CI/CD
 
 permissions:
   contents: write
@@ -66,4 +65,3 @@ jobs:
         else
           echo "No changes to commit"
         fi
-"@
