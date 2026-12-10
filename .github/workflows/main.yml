@@ -1,4 +1,5 @@
-﻿name: Python CI/CD
+﻿Set-Content -Path ".github/workflows/main.yml" -Encoding utf8 -Value @"
+name: Python CI/CD
 
 permissions:
   contents: write
@@ -50,7 +51,8 @@ jobs:
     - name: Generate Documentation
       if: github.event_name == 'push'
       run: |
-        pdoc --html --output-dir docs main.py
+        # ВОТ ТУТ ДОБАВИЛСЯ ФЛАГ --force
+        pdoc --html --output-dir docs --force main.py
 
     - name: Commit documentation
       if: github.event_name == 'push'
@@ -58,10 +60,10 @@ jobs:
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
         git add docs/
-        # Проверяем, есть ли изменения перед коммитом
         if ! git diff --cached --quiet; then
           git commit -m "Auto-generated documentation"
           git push
         else
           echo "No changes to commit"
         fi
+"@
