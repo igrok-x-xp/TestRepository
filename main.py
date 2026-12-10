@@ -26,3 +26,6 @@ def delete_contact(name):
     conn.commit()
     cur.close()
     conn.close()
+
+def idk_lmao(name):
+    print("idk lmao", name)
